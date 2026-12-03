@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -734,7 +735,6 @@
             }
         }
 
-
         /* =========================
            COMPACT LAYOUT + CENTERED TITLE
            Only sizing and alignment adjustments
@@ -1313,43 +1313,16 @@
 
         function openPDF(pdf, title) {
 
-            document.getElementById("viewerTitle")
-                .innerText = title;
-
             const pdfURL =
                 PDF_BASE_URL + encodeURIComponent(pdf);
 
-            const isMobile =
-                window.matchMedia("(max-width: 700px)").matches ||
-                /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            let viewerURL;
-
-            if (isMobile) {
-
-                // Mobile: use Google's online PDF viewer
-                // to prevent the phone's native PDF handler from downloading it.
-
-                viewerURL =
-                    "https://docs.google.com/gview?embedded=1&url=" +
-                    encodeURIComponent(pdfURL);
-
-            } else {
-
-                // Desktop: keep the original direct PDF viewer.
-
-                viewerURL =
-                    pdfURL + "#toolbar=1&navpanes=0";
-
-            }
-
-            document.getElementById("pdfViewer")
-                .src = viewerURL;
-
-            document.getElementById("viewer")
-                .classList.add("active");
-
-            document.body.style.overflow = "hidden";
+            // Open the original PDF directly in a new browser tab.
+            // This avoids the mobile iframe download problem.
+            window.open(
+                pdfURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
         }
 
 
