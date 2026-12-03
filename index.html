@@ -1309,18 +1309,23 @@
 
     <script>
 
+        // PDF FIX: Use the published GitHub Pages PDF files.
+        // This works when the PDFs are stored in the Certificates
+        // repository alongside index.html.
+
+        const PDF_BASE_URL =
+            "https://rahulgaik999.github.io/Certificates/";
+
         function openPDF(pdf, title) {
 
             document.getElementById("viewerTitle")
                 .innerText = title;
 
-            const pdfURL = new URL(
-                pdf,
-                window.location.href
-            ).href;
+            const pdfURL =
+                PDF_BASE_URL + encodeURIComponent(pdf);
 
             document.getElementById("pdfViewer")
-                .src = pdfURL;
+                .src = pdfURL + "#toolbar=1&navpanes=0";
 
             document.getElementById("viewer")
                 .classList.add("active");
