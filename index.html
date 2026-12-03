@@ -223,8 +223,9 @@
 
         .viewer-dialog {
             width: min(980px, 100%);
-            height: min(92vh, 940px);
-            height: min(92dvh, 940px);
+            height: auto;
+            max-height: 92vh;
+            max-height: 92dvh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -283,7 +284,8 @@
 
         .viewer-body {
             position: relative;
-            flex: 1;
+            flex: 0 1 auto;
+            min-height: 260px;
             overflow: auto;
             -webkit-overflow-scrolling: touch;
             padding: 16px;
@@ -340,7 +342,7 @@
         @media (max-width: 700px) {
             .page { width: calc(100% - 24px); padding-top: 8px; padding-bottom: 30px; }
             .viewer { padding: 10px; }
-            .viewer-dialog { height: 88vh; height: 88dvh; border-radius: 18px; }
+            .viewer-dialog { max-height: 90vh; max-height: 90dvh; border-radius: 18px; }
             .viewer-header { padding: 8px 10px 8px 16px; }
             .viewer-body { padding: 10px; }
             .pdf-pages { gap: 10px; }
@@ -354,6 +356,11 @@
             .certificate-info p { font-size: 12px; }
             .certificate-date { font-size: 11px; }
             .view-button { min-width: 180px; padding: 14px 18px; font-size: 11px; }
+        }
+
+        @media (max-width: 380px) {
+            .certificate-item { padding-bottom: 54px; }
+            .view-button { margin-bottom: 0; }
         }
 
         @media (max-width: 360px) {
@@ -525,13 +532,18 @@
 
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const available = body.clientWidth - 32;
+            const dialogMaxH = window.innerHeight * (window.innerWidth <= 700 ? 0.90 : 0.92);
+            const availableH = dialogMaxH - 56 - 32;   // minus header + padding
 
             for (let n = 1; n <= currentDoc.numPages; n++) {
                 const page = await currentDoc.getPage(n);
                 if (token !== renderToken) return;
 
                 const base = page.getViewport({ scale: 1 });
-                const cssWidth = Math.min(available, 900) * zoom;
+                const landscape = base.width >= base.height;
+                const fitW = Math.min(available, landscape ? 900 : 760);
+                const fitH = availableH * (base.width / base.height);
+                const cssWidth = (landscape ? Math.min(fitW, fitH) : fitW) * zoom;
                 const scale = cssWidth / base.width;
                 const vp = page.getViewport({ scale: scale * dpr });
 
