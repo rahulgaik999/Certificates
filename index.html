@@ -7,17 +7,9 @@
     <title>Rahul Adinath Gaikwad | Certificates</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        html,
-        body {
-            width: 100%;
-            overflow-x: hidden;
-        }
+        html, body { width: 100%; overflow-x: hidden; }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
@@ -25,192 +17,204 @@
             color: #252525;
         }
 
-        /* =========================
-           PAGE
-        ========================= */
-        .page {
-            width: min(1180px, calc(100% - 40px));
-            margin: auto;
-            padding: 15px 0 40px;
+        /* PAGE */
+        :root {
+            --teal: #0a8a8a;
+            --teal-dark: #066f73;
+            --gold: #f5b800;
+            --ink: #1e2a32;
+            --muted: #5f6b73;
         }
 
-        /* =========================
-           TOP ONE-LINE CONTENT
-        ========================= */
+        body {
+            background:
+                radial-gradient(circle at 15% 0%, #dff6f6 0, transparent 45%),
+                radial-gradient(circle at 100% 30%, #e6f7f5 0, transparent 40%),
+                #f7fcfc;
+            background-attachment: fixed;
+            color: var(--ink);
+        }
+
+        .page {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+            padding: 24px 0 50px;
+        }
+
         .hero {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 35px;
-            width: 100%;
-            padding: 18px 0;
-            border-bottom: 1px solid #cfc6b8;
+            padding: 26px 0 22px;
+            border-bottom: 1px solid #d3e6e6;
             text-align: center;
         }
 
-        .hero-left {
-            display: flex;
-            align-items: center;
-            padding-left: 14px;
-            border-left: 3px solid #a27b32;
+        .hero h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(22px, 5.4vw, 40px);
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: -.5px;
+            white-space: normal;
+            color: var(--ink);
         }
 
-        .hero-label {
-            color: #a27b32;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
+        .hero h1 span { color: var(--teal); }
 
-        .hero-right {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .hero-right h1 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-            font-size: 40px;
-            line-height: 1;
-            font-weight: 400;
-            letter-spacing: -1px;
-            color: #252525;
-            white-space: nowrap;
-            margin-left: 0;
-            text-align: center;
-        }
-
-        /* =========================
-           CERTIFICATE SECTION
-        ========================= */
-        .certificate-section {
+        .hero-line {
             display: block;
-            padding-top: 40px;
+            width: 92px;
+            height: 5px;
+            margin-top: 14px;
+            border-radius: 5px;
+            background: var(--gold);
         }
 
-        /* =========================
-           CERTIFICATE LIST
-        ========================= */
+        .certificate-section { padding-top: 28px; }
+
         .certificate-list {
-            border-top: 1px solid #cfc6b8;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
         }
 
+        /* CARD */
         .certificate-item {
+            position: relative;
+            overflow: hidden;
             display: grid;
-            grid-template-columns:
-                55px minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 20px;
-            min-height: 145px;
-            padding: 23px 5px 23px 0;
-            border-bottom: 1px solid #cfc6b8;
-            transition:
-                background .25s ease,
-                padding .25s ease;
+            grid-template-columns: 56px minmax(0, 1fr);
+            column-gap: 16px;
+            align-items: start;
+            padding: 18px 18px 20px 14px;
+            background: #fff;
+            border: 1.5px solid #cfe8e8;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(10, 138, 138, .08);
+            transition: transform .2s ease, box-shadow .2s ease;
         }
 
         .certificate-item:hover {
-            background: #ebe5db;
-            padding-left: 15px;
-            padding-right: 15px;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(10, 138, 138, .16);
+        }
+
+        /* gold stripe + teal corner */
+        .certificate-item::before,
+        .certificate-item::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 180px;
+            height: 66px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .certificate-item::before {
+            background: var(--gold);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+        .certificate-item::after {
+            background: linear-gradient(135deg, #0ea0a0, var(--teal-dark));
+            clip-path: polygon(100% 12%, 100% 100%, 11% 100%);
         }
 
         .certificate-number {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-            color: #b4a99a;
-            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin-top: 2px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: #fff;
+            background: linear-gradient(135deg, #0ea0a0, var(--teal-dark));
+            border-radius: 6px 18px 6px 18px;
+            box-shadow: 0 5px 10px rgba(6, 111, 115, .25);
         }
 
-        .certificate-info {
-            min-width: 0;
-        }
+        .certificate-info { min-width: 0; position: relative; z-index: 1; }
 
         .certificate-type {
             display: inline-block;
-            margin-bottom: 7px;
-            color: #a27b32;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
+            margin-bottom: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: #fdebb0;
+            color: #7a5a00;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .8px;
             text-transform: uppercase;
         }
 
         .certificate-info h3 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-            font-size:
-                clamp(19px, 2.3vw, 26px);
-            font-weight: 400;
-            line-height: 1.2;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(18px, 4.6vw, 24px);
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--ink);
+            overflow-wrap: break-word;
         }
 
-        .certificate-info p {
-            margin-top: 7px;
-            color: #766e63;
-            font-size: 11px;
-        }
+        .certificate-info p { margin-top: 8px; color: var(--muted); font-size: 13px; }
+        .certificate-date { margin-top: 6px; color: #8b979e; font-size: 12px; }
 
-        .certificate-date {
-            margin-top: 6px;
-            color: #9a9185;
-            font-size: 9px;
-        }
-
-        /* =========================
-           BUTTON
-        ========================= */
+        /* BUTTON */
         .view-button {
-            border: 1px solid #252525;
-            background: transparent;
-            color: #252525;
-            padding: 11px 16px;
-            border-radius: 0;
+            position: relative;
+            z-index: 1;
+            grid-column: 2;
+            justify-self: start;
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 200px;
+            justify-content: center;
+            padding: 15px 22px;
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0ea0a0, var(--teal-dark));
+            color: #fff;
             cursor: pointer;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: .8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .6px;
             text-transform: uppercase;
             white-space: nowrap;
-            transition:
-                background .2s ease,
-                color .2s ease,
-                transform .2s ease;
+            box-shadow: 0 6px 12px rgba(6, 111, 115, .3);
+            transition: transform .2s ease, filter .2s ease;
         }
 
-        .view-button:hover {
-            background: #252525;
-            color: white;
-            transform: translateY(-2px);
+        .view-button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .view-button:active { transform: translateY(0); }
+
+        /* Wide screens: two cards per row */
+        @media (min-width: 900px) {
+            .certificate-list { grid-template-columns: 1fr 1fr; gap: 22px; }
         }
 
-        /* =========================
-           PDF VIEWER
-        ========================= */
+        /* PDF VIEWER */
         .viewer {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             background: #171717;
             z-index: 99999;
             display: none;
             flex-direction: column;
         }
 
-        .viewer.active {
-            display: flex;
-        }
+        .viewer.active { display: flex; }
 
         .viewer-header {
             height: 58px;
@@ -218,12 +222,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 18px;
+            gap: 10px;
+            padding: 0 12px 0 18px;
             background: #252525;
-            color: white;
+            color: #fff;
         }
 
         .viewer-title {
+            flex: 1;
+            min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -231,222 +238,78 @@
             font-weight: 700;
         }
 
-        .close-button {
-            width: 38px;
+        .viewer-actions { display: flex; align-items: center; gap: 6px; }
+
+        .tool-button {
+            min-width: 38px;
             height: 38px;
+            padding: 0 10px;
             border: 1px solid #555;
             background: transparent;
-            color: white;
+            color: #fff;
             cursor: pointer;
-            font-size: 22px;
+            font-size: 20px;
+            line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .close-button:hover {
-            background: #a27b32;
-            border-color: #a27b32;
-        }
+        .tool-button:hover { background: #a27b32; border-color: #a27b32; }
 
-        #pdfViewer {
-            width: 100%;
+        .viewer-body {
             flex: 1;
-            border: none;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 0 24px;
+            text-align: center;
         }
 
-        /* =========================
-           MOBILE / TABLET
-           PC DESIGN IS UNCHANGED
-        ========================= */
+        .pdf-pages {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 100%;
+        }
+
+        .pdf-pages canvas {
+            display: block;
+            background: #fff;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, .5);
+            max-width: none;
+        }
+
+        .viewer-status {
+            color: #d8d2c6;
+            font-size: 14px;
+            padding: 60px 20px;
+            line-height: 1.6;
+        }
+
+        .viewer-status a { color: #e0b862; }
+
+        /* MOBILE / TABLET */
         @media (max-width: 700px) {
-
-            .page {
-                width: calc(100% - 24px);
-                max-width: 100%;
-                padding-top: 10px;
-                padding-bottom: 30px;
-            }
-
-            /* FIX MOBILE TOP SECTION */
-            .hero {
-                width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 14px 0;
-                text-align: center;
-            }
-
-            .hero-right {
-                width: 100%;
-                min-width: 0;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0;
-                border: 0;
-                text-align: center;
-            }
-
-            .hero-right h1 {
-                width: 100%;
-                max-width: 100%;
-                margin-left: 0;
-                font-size: clamp(18px, 6vw, 25px);
-                line-height: 1.15;
-                letter-spacing: -.4px;
-                white-space: normal;
-                overflow-wrap: break-word;
-                word-break: normal;
-            }
-
-            .certificate-section {
-                padding-top: 30px;
-            }
-
-            .certificate-item {
-                grid-template-columns: minmax(0, 1fr);
-                justify-items: center;
-                gap: 10px;
-                padding: 20px 8px;
-                text-align: center;
-            }
-
-            .certificate-number {
-                font-size: 20px;
-                text-align: center;
-            }
-
-            .certificate-info {
-                min-width: 0;
-                width: 100%;
-                text-align: center;
-            }
-
-            .certificate-info h3 {
-                font-size: 19px;
-                line-height: 1.2;
-                overflow-wrap: break-word;
-            }
-
-            .certificate-info p {
-                font-size: 10px;
-            }
-
-            .certificate-date {
-                font-size: 8px;
-            }
-
-            .view-button {
-                grid-column: auto;
-                justify-self: center;
-                margin-top: 2px;
-            }
+            .page { width: calc(100% - 24px); padding-top: 8px; padding-bottom: 30px; }
+            .viewer-header { height: 52px; min-height: 52px; padding: 0 8px 0 12px; }
+            .viewer-body { padding: 8px 0 20px; }
+            .pdf-pages { gap: 8px; }
         }
 
-        /* =========================
-           SMALL PHONES
-        ========================= */
         @media (max-width: 430px) {
-
-            .page {
-                width: calc(100% - 20px);
-            }
-
-            .hero {
-                gap: 8px;
-                padding: 13px 0;
-            }
-
-            .hero-left {
-                padding-left: 7px;
-            }
-
-            .hero-label {
-                font-size: 7px;
-                letter-spacing: .6px;
-            }
-
-            .hero-right {
-                padding: 0;
-                text-align: center;
-            }
-
-            .hero-right h1 {
-                font-size: clamp(17px, 5.5vw, 21px);
-                line-height: 1.15;
-                letter-spacing: -.25px;
-                margin-left: 0;
-                white-space: normal;
-            }
-
-            .certificate-section {
-                padding-top: 28px;
-            }
-
-            .certificate-item {
-                grid-template-columns: 28px minmax(0, 1fr);
-                gap: 9px;
-                padding: 19px 0;
-            }
-
-            .certificate-number {
-                font-size: 19px;
-            }
-
-            .certificate-info h3 {
-                font-size: 18px;
-            }
-
-            .view-button {
-                padding: 10px 14px;
-                font-size: 8px;
-            }
+            .page { width: calc(100% - 20px); }
+            .certificate-item { grid-template-columns: 46px minmax(0, 1fr); column-gap: 12px; padding: 16px 14px 18px 12px; border-radius: 20px; }
+            .certificate-number { width: 42px; height: 42px; font-size: 19px; }
+            .certificate-type { font-size: 11px; padding: 5px 14px; }
+            .certificate-info p { font-size: 12px; }
+            .certificate-date { font-size: 11px; }
+            .view-button { min-width: 190px; padding: 14px 18px; font-size: 11px; }
         }
 
-        /* =========================
-           VERY SMALL PHONES
-        ========================= */
-        @media (max-width: 380px) {
-
-            .page {
-                width: calc(100% - 16px);
-            }
-
-            .hero {
-                gap: 6px;
-            }
-
-            .hero-label {
-                font-size: 6px;
-                letter-spacing: .5px;
-            }
-
-            .hero-right {
-                padding: 0;
-                text-align: center;
-            }
-
-            .hero-right h1 {
-                font-size: 17px;
-                line-height: 1.15;
-                margin-left: 0;
-            }
-
-            .certificate-info h3 {
-                font-size: 17px;
-            }
-
-            .certificate-info p {
-                font-size: 9px;
-            }
-
-            .view-button {
-                padding: 9px 12px;
-                font-size: 8px;
-            }
+        @media (max-width: 360px) {
+            .view-button { min-width: 0; width: 100%; }
+            .certificate-info h3 { font-size: 17px; }
         }
     </style>
 </head>
@@ -455,376 +318,199 @@
 
     <div class="page">
 
-        <!-- TOP ONE-LINE CONTENT -->
         <section class="hero">
-
-            <div class="hero-right">
-                <h1>
-                    Rahul's Certificates &amp; Credentials
-                </h1>
-            </div>
-
+            <h1>Rahul's <span>Certificates &amp; Credentials</span></h1>
+            <i class="hero-line"></i>
         </section>
 
-
-        <!-- CERTIFICATES -->
         <section class="certificate-section">
-
-            <div class="certificate-list">
-
-                <!-- CERTIFICATE 1 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        01
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            HTML – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            A2Z IT HUB PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            HTML · 17 May 2025
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Rahul Gaikwad-HTML.pdf',
-                            'HTML – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-
-                <!-- CERTIFICATE 2 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        02
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            CSS – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            A2Z IT HUB PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            CSS · 16 Nov 2026
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Rahul Gaikwad-CSS.pdf',
-                            'CSS – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-
-                <!-- CERTIFICATE 3 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        03
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            JavaScript – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            A2Z IT HUB PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            JAVASCRIPT · 16 Nov 2026
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Rahul Gaikwad-JS.pdf',
-                            'JavaScript – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-
-                <!-- CERTIFICATE 4 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        04
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            BootStrap – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            A2Z IT HUB PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            BOOTSTRAP · 10 Nov 2025
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Rahul_Bootstrap_Certificate.pdf',
-                            'BootStrap – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-
-                <!-- CERTIFICATE 5 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        05
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            InterShip – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            CODE ALPHA PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            INTERSHIP · 10 Nov 2026
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Certificate_Rahul Adinath Gaikwad.pdf',
-                            'Intership – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-                <!-- CERTIFICATE 6 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        06
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                           LOR – Certificate of Completion
-                        </h3>
-
-                        <p>
-                            CODE ALPHA PVT LTD
-                        </p>
-
-                        <div class="certificate-date">
-                            Letter Of Recommendation · 10 Nov 2026
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'LOR_Rahul Adinath Gaikwad.pdf',
-                            'LOR – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-                <!-- CERTIFICATE 7 -->
-                <article class="certificate-item">
-
-                    <div class="certificate-number">
-                        07
-                    </div>
-
-                    <div class="certificate-info">
-
-                        <span class="certificate-type">
-                            Certificate
-                        </span>
-
-                        <h3>
-                            Generative AI – Certificate of Completion
-                        </h3>
-
-                        <p>
-                           SimpliLearn SkillUp
-                        </p>
-
-                        <div class="certificate-date">
-                            Generative AI Studio · 16 Nov 2026
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="view-button"
-                        onclick="openPDF(
-                            'Generative Ai Certificate.pdf',
-                            'Generative AI – Certificate'
-                        )">
-                        View Certificate
-                    </button>
-
-                </article>
-
-            </div>
-
+            <div class="certificate-list" id="certificateList"></div>
         </section>
 
     </div>
 
-
-    <!-- PDF VIEWER -->
-    <div
-        id="viewer"
-        class="viewer">
+    <!-- PDF VIEWER (PDF.js renders to canvas, so mobile never downloads) -->
+    <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
 
         <div class="viewer-header">
+            <div id="viewerTitle" class="viewer-title">Document</div>
 
-            <div
-                id="viewerTitle"
-                class="viewer-title">
-                Document
+            <div class="viewer-actions">
+                <button class="tool-button" id="zoomOut" aria-label="Zoom out">−</button>
+                <button class="tool-button" id="zoomIn" aria-label="Zoom in">+</button>
+                <button class="tool-button" id="closeBtn" aria-label="Close PDF viewer">×</button>
             </div>
-
-            <button
-                class="close-button"
-                onclick="closePDF()"
-                aria-label="Close PDF viewer">
-                ×
-            </button>
-
         </div>
 
-        <iframe
-            id="pdfViewer"
-            src=""
-            title="PDF Viewer">
-        </iframe>
+        <div class="viewer-body" id="viewerBody">
+            <div class="pdf-pages" id="pdfPages"></div>
+            <div class="viewer-status" id="viewerStatus"></div>
+        </div>
 
     </div>
 
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
 
-        function openPDF(pdf, title) {
+        const certificates = [
+            { org: "A2Z IT HUB PVT LTD", name: "HTML", tag: "HTML", date: "17 May 2025", file: "Rahul Gaikwad-HTML.pdf" },
+            { org: "A2Z IT HUB PVT LTD", name: "CSS", tag: "CSS", date: "16 Nov 2026", file: "Rahul Gaikwad-CSS.pdf" },
+            { org: "A2Z IT HUB PVT LTD", name: "JavaScript", tag: "JAVASCRIPT", date: "16 Nov 2026", file: "Rahul Gaikwad-JS.pdf" },
+            { org: "A2Z IT HUB PVT LTD", name: "BootStrap", tag: "BOOTSTRAP", date: "10 Nov 2025", file: "Rahul_Bootstrap_Certificate.pdf" },
+            { org: "CODE ALPHA PVT LTD", name: "InterShip", tag: "INTERSHIP", date: "10 Nov 2026", file: "Certificate_Rahul Adinath Gaikwad.pdf" },
+            { org: "CODE ALPHA PVT LTD", name: "LOR", tag: "Letter Of Recommendation", date: "10 Nov 2026", file: "LOR_Rahul Adinath Gaikwad.pdf" },
+            { org: "SimpliLearn SkillUp", name: "Generative AI", tag: "Generative AI Studio", date: "16 Nov 2026", file: "Generative Ai Certificate.pdf" }
+        ];
 
-            document.getElementById("viewerTitle")
-                .innerText = title;
+        /* ---------- build list ---------- */
+        const list = document.getElementById("certificateList");
 
-            const pdfURL =
-                new URL(
-                    pdf,
-                    window.location.href
-                ).href;
+        certificates.forEach(function (c, i) {
+            const el = document.createElement("article");
+            el.className = "certificate-item";
 
-            document.getElementById("pdfViewer")
-                .src = pdfURL;
+            const num = document.createElement("div");
+            num.className = "certificate-number";
+            num.textContent = String(i + 1).padStart(2, "0");
 
-            document.getElementById("viewer")
-                .classList.add("active");
+            const info = document.createElement("div");
+            info.className = "certificate-info";
+            info.innerHTML =
+                '<span class="certificate-type">Certificate</span>' +
+                '<h3></h3><p></p><div class="certificate-date"></div>';
+            info.querySelector("h3").textContent = c.name + " – Certificate of Completion";
+            info.querySelector("p").textContent = c.org;
+            info.querySelector(".certificate-date").textContent = c.tag + " · " + c.date;
 
-            document.body.style.overflow = "hidden";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "view-button";
+            btn.innerHTML = '<span>View Certificate</span><span aria-hidden="true">\u2197</span>';
+            btn.addEventListener("click", function () {
+                openPDF(c.file, c.name + " – Certificate");
+            });
+
+            el.append(num, info, btn);
+            list.appendChild(el);
+        });
+
+        /* ---------- viewer ---------- */
+        const viewer = document.getElementById("viewer");
+        const body = document.getElementById("viewerBody");
+        const pagesBox = document.getElementById("pdfPages");
+        const statusBox = document.getElementById("viewerStatus");
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
         }
 
+        let currentDoc = null;
+        let currentURL = "";
+        let zoom = 1;
+        let renderToken = 0;
+
+        function setStatus(html) { statusBox.innerHTML = html; }
+
+        function fallbackLink() {
+            return 'Could not display this certificate here.<br>' +
+                '<a href="' + encodeURI(currentURL) + '" target="_blank" rel="noopener">Open PDF in a new tab</a>';
+        }
+
+        async function openPDF(file, title) {
+            document.getElementById("viewerTitle").textContent = title;
+            viewer.classList.add("active");
+            document.body.style.overflow = "hidden";
+
+            pagesBox.innerHTML = "";
+            body.scrollTop = 0;
+            currentDoc = null;
+            zoom = 1;
+            currentURL = new URL(file, window.location.href).href;
+            setStatus("Loading certificate…");
+
+            const token = ++renderToken;
+
+            if (!window.pdfjsLib) {
+                setStatus(fallbackLink());
+                return;
+            }
+
+            try {
+                const doc = await pdfjsLib.getDocument({ url: currentURL }).promise;
+                if (token !== renderToken) return;
+                currentDoc = doc;
+                await renderAll(token);
+            } catch (err) {
+                if (token !== renderToken) return;
+                console.error(err);
+                setStatus(fallbackLink());
+            }
+        }
+
+        async function renderAll(token) {
+            if (!currentDoc) return;
+
+            pagesBox.innerHTML = "";
+            setStatus("");
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const available = body.clientWidth - 16;
+
+            for (let n = 1; n <= currentDoc.numPages; n++) {
+                const page = await currentDoc.getPage(n);
+                if (token !== renderToken) return;
+
+                const base = page.getViewport({ scale: 1 });
+                const cssWidth = Math.min(available, 1100) * zoom;
+                const scale = cssWidth / base.width;
+                const vp = page.getViewport({ scale: scale * dpr });
+
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.floor(vp.width);
+                canvas.height = Math.floor(vp.height);
+                canvas.style.width = Math.floor(vp.width / dpr) + "px";
+                canvas.style.height = Math.floor(vp.height / dpr) + "px";
+                pagesBox.appendChild(canvas);
+
+                await page.render({
+                    canvasContext: canvas.getContext("2d"),
+                    viewport: vp
+                }).promise;
+            }
+        }
 
         function closePDF() {
-
-            document.getElementById("viewer")
-                .classList.remove("active");
-
-            document.getElementById("pdfViewer")
-                .src = "";
-
+            renderToken++;
+            viewer.classList.remove("active");
+            pagesBox.innerHTML = "";
+            setStatus("");
+            if (currentDoc) { currentDoc.destroy(); currentDoc = null; }
             document.body.style.overflow = "";
         }
 
+        function changeZoom(delta) {
+            if (!currentDoc) return;
+            zoom = Math.min(3, Math.max(0.5, +(zoom + delta).toFixed(2)));
+            renderAll(++renderToken);
+        }
 
-        document.addEventListener(
-            "keydown",
-            function(event) {
+        document.getElementById("closeBtn").addEventListener("click", closePDF);
+        document.getElementById("zoomIn").addEventListener("click", function () { changeZoom(0.25); });
+        document.getElementById("zoomOut").addEventListener("click", function () { changeZoom(-0.25); });
 
-                if (event.key === "Escape") {
-                    closePDF();
-                }
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closePDF();
+        });
 
-            }
-        );
+        /* re-fit pages when the phone is rotated / window resized */
+        let resizeTimer, lastWidth = window.innerWidth;
+        window.addEventListener("resize", function () {
+            if (!viewer.classList.contains("active") || window.innerWidth === lastWidth) return;
+            lastWidth = window.innerWidth;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () { renderAll(++renderToken); }, 250);
+        });
 
     </script>
 
