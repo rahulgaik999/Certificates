@@ -478,48 +478,13 @@
         }
 
         function fallbackLink() {
-            return 'Could not display this certificate.<br>' +
-                '<button type="button" onclick="retryPDF()" style="margin-top:8px;padding:10px 22px;border:0;border-radius:10px;background:#0a8a8a;color:#fff;font-weight:700;cursor:pointer">Try again</button>';
-        }
-
-        let lastFile = "", lastTitle = "";
-        function retryPDF() { openPDF(lastFile, lastTitle); }
-
-        /* make sure pdf.js is really loaded (mobile networks sometimes drop the first script) */
-        function loadScript(src) {
-            return new Promise(function (res, rej) {
-                const sc = document.createElement("script");
-                sc.src = src; sc.onload = res; sc.onerror = rej;
-                document.head.appendChild(sc);
-            });
-        }
-        async function ensurePdfJs() {
-            if (window.pdfjsLib) return true;
-            const urls = [
-                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
-                "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"
-            ];
-            for (const u of urls) {
-                try { await loadScript(u); } catch (e) {}
-                if (window.pdfjsLib) {
-                    pdfjsLib.GlobalWorkerOptions.workerSrc =
-                        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-                    return true;
-                }
-            }
-            return false;
+            return 'Could not display this certificate here.<br>' +
+                '<a href="' + encodeURI(currentURL) + '" target="_blank" rel="noopener">Open PDF in a new tab</a>';
         }
 
         function loadDoc(url) {
             if (!docCache.has(url)) {
-                const p = pdfjsLib.getDocument({ url: url }).promise.catch(function () {
-                    return fetch(url).then(function (r) {
-                        if (!r.ok) throw new Error("HTTP " + r.status);
-                        return r.arrayBuffer();
-                    }).then(function (buf) {
-                        return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
-                    });
-                });
+                const p = pdfjsLib.getDocument({ url: url }).promise;
                 p.catch(function () { docCache.delete(url); });
                 docCache.set(url, p);
             }
@@ -545,11 +510,10 @@
             showStatus('<div class="spinner"></div><div>Loading certificate…</div>');
 
             const token = ++renderToken;
-            lastFile = file; lastTitle = title;
+
+            if (!window.pdfjsLib) { showStatus(fallbackLink()); return; }
 
             try {
-                if (!(await ensurePdfJs())) throw new Error("pdf.js not loaded");
-                if (token !== renderToken) return;
                 const doc = await loadDoc(currentURL);
                 if (token !== renderToken) return;
                 currentDoc = doc;
@@ -636,4 +600,4 @@
 
 </body>
 
-</html>in this code i want like this in ss after open pdf 
+</html>
