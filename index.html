@@ -205,49 +205,41 @@
             .certificate-list { grid-template-columns: 1fr 1fr; gap: 22px; }
         }
 
-        /* PDF VIEWER (centered popup) */
+        /* PDF VIEWER (full screen, like a native PDF viewer) */
         .viewer {
             position: fixed;
             inset: 0;
             z-index: 99999;
             display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            background: rgba(8, 28, 32, .62);
-            -webkit-backdrop-filter: blur(4px);
-            backdrop-filter: blur(4px);
+            background: #eeeeee;
         }
 
-        .viewer.active { display: flex; animation: fadeIn .2s ease; }
+        .viewer.active { display: block; animation: fadeIn .2s ease; }
 
         .viewer-dialog {
-            width: min(980px, 100%);
-            height: auto;
-            max-height: 92vh;
-            max-height: 92dvh;
+            width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
-            border-radius: 20px;
-            background: #e7f1f1;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
-            transform-origin: center center;
-            animation: popIn .28s cubic-bezier(.2, .9, .3, 1.2);
+            background: #eeeeee;
+            border-radius: 0;
+            box-shadow: none;
         }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes popIn { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
 
         .viewer-header {
-            min-height: 56px;
+            height: 56px;
+            flex: 0 0 56px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 8px 12px 8px 20px;
-            background: linear-gradient(135deg, #0ea0a0, var(--teal-dark));
-            color: #fff;
+            gap: 6px;
+            padding: 0 8px;
+            background: #fafafa;
+            color: #1f1f1f;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+            position: relative;
+            z-index: 2;
         }
 
         .viewer-title {
@@ -256,39 +248,36 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 18px;
+            font-weight: 400;
         }
 
-        .viewer-actions { display: flex; align-items: center; gap: 8px; }
+        .viewer-actions { display: flex; align-items: center; gap: 2px; }
 
         .tool-button {
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
             border: 0;
             border-radius: 50%;
-            background: rgba(255, 255, 255, .18);
-            color: #fff;
+            background: transparent;
+            color: #1f1f1f;
             cursor: pointer;
-            font-size: 22px;
+            font-size: 24px;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background .2s ease;
         }
 
-        .tool-button:hover { background: rgba(255, 255, 255, .34); }
-        #closeBtn { background: var(--gold); color: #3b2c00; }
-        #closeBtn:hover { background: #ffd23d; }
+        .tool-button:hover, .tool-button:active { background: rgba(0, 0, 0, .08); }
 
         .viewer-body {
             position: relative;
-            flex: 0 1 auto;
-            min-height: 260px;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 16px;
+            padding: 24px 10px;
         }
 
         .pdf-pages {
@@ -298,15 +287,15 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .pdf-pages canvas {
             display: block;
             background: #fff;
-            border-radius: 6px;
-            box-shadow: 0 4px 18px rgba(6, 60, 64, .25);
             max-width: none;
+            border-radius: 0;
+            box-shadow: none;
         }
 
         .viewer-status {
@@ -330,7 +319,7 @@
         .spinner {
             width: 44px;
             height: 44px;
-            border: 4px solid #bfdede;
+            border: 4px solid #cfcfcf;
             border-top-color: var(--teal);
             border-radius: 50%;
             animation: spin .8s linear infinite;
@@ -338,14 +327,9 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* MOBILE / TABLET */
+        /* MOBILE */
         @media (max-width: 700px) {
             .page { width: calc(100% - 24px); padding-top: 8px; padding-bottom: 30px; }
-            .viewer { padding: 10px; }
-            .viewer-dialog { max-height: 90vh; max-height: 90dvh; border-radius: 18px; }
-            .viewer-header { padding: 8px 10px 8px 16px; }
-            .viewer-body { padding: 10px; }
-            .pdf-pages { gap: 10px; }
         }
 
         @media (max-width: 430px) {
@@ -385,17 +369,17 @@
 
     </div>
 
-    <!-- PDF VIEWER (centered popup) -->
+    <!-- PDF VIEWER (full screen) -->
     <div id="viewer" class="viewer">
         <div class="viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
 
             <div class="viewer-header">
+                <button class="tool-button" id="closeBtn" aria-label="Back">&larr;</button>
                 <div id="viewerTitle" class="viewer-title">Document</div>
 
                 <div class="viewer-actions">
                     <button class="tool-button" id="zoomOut" aria-label="Zoom out">&minus;</button>
                     <button class="tool-button" id="zoomIn" aria-label="Zoom in">+</button>
-                    <button class="tool-button" id="closeBtn" aria-label="Close">&times;</button>
                 </div>
             </div>
 
@@ -448,7 +432,7 @@
                 btn.addEventListener(ev, function () { warm(c.file); }, { passive: true });
             });
             btn.addEventListener("click", function () {
-                openPDF(c.file, c.name + " – Certificate");
+                openPDF(c.file, c.file);
             });
 
             el.append(num, info, btn);
@@ -501,6 +485,7 @@
             document.getElementById("viewerTitle").textContent = title;
             viewer.classList.add("active");
             document.body.style.overflow = "hidden";
+            history.pushState({ pdf: true }, "");   // phone back button closes viewer
 
             pagesBox.innerHTML = "";
             body.scrollTop = 0;
@@ -531,19 +516,14 @@
             pagesBox.innerHTML = "";
 
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const available = body.clientWidth - 32;
-            const dialogMaxH = window.innerHeight * (window.innerWidth <= 700 ? 0.90 : 0.92);
-            const availableH = dialogMaxH - 56 - 32;   // minus header + padding
+            const available = body.clientWidth - 20;   // 10px padding each side
 
             for (let n = 1; n <= currentDoc.numPages; n++) {
                 const page = await currentDoc.getPage(n);
                 if (token !== renderToken) return;
 
                 const base = page.getViewport({ scale: 1 });
-                const landscape = base.width >= base.height;
-                const fitW = Math.min(available, landscape ? 900 : 760);
-                const fitH = availableH * (base.width / base.height);
-                const cssWidth = (landscape ? Math.min(fitW, fitH) : fitW) * zoom;
+                const cssWidth = available * zoom;      // fill the screen width
                 const scale = cssWidth / base.width;
                 const vp = page.getViewport({ scale: scale * dpr });
 
@@ -561,13 +541,15 @@
             }
         }
 
-        function closePDF() {
+        function closePDF(fromPopState) {
+            if (!viewer.classList.contains("active")) return;
             renderToken++;
             viewer.classList.remove("active");
             pagesBox.innerHTML = "";
             showStatus("");
             currentDoc = null;
             document.body.style.overflow = "";
+            if (fromPopState !== true && history.state && history.state.pdf) history.back();
         }
 
         function changeZoom(delta) {
@@ -576,16 +558,15 @@
             renderAll(++renderToken);
         }
 
-        /* click on the dark area closes the popup */
-        viewer.addEventListener("click", function (e) { if (e.target === viewer) closePDF(); });
-
-        document.getElementById("closeBtn").addEventListener("click", closePDF);
+        document.getElementById("closeBtn").addEventListener("click", function () { closePDF(); });
         document.getElementById("zoomIn").addEventListener("click", function () { changeZoom(0.25); });
         document.getElementById("zoomOut").addEventListener("click", function () { changeZoom(-0.25); });
 
         document.addEventListener("keydown", function (e) {
             if (e.key === "Escape") closePDF();
         });
+
+        window.addEventListener("popstate", function () { closePDF(true); });
 
         /* re-fit pages when the phone is rotated / window resized */
         let resizeTimer, lastWidth = window.innerWidth;
